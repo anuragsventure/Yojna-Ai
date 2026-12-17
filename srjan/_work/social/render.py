@@ -3,10 +3,10 @@
 
 Draws each painting on a gallery wall inside a wooden or gilt frame, at 1080 x 1350 (Instagram 4:5).
 
-  python3 social/render.py --calendar social/calendar/3-day.json --out social/out --sample
+  python3 srjan/_work/social/render.py --calendar srjan/_work/social/calendar/3-day.json --out srjan/_work/social/out --sample
       Uses placeholder pictures, for checking the layout when there is no internet.
 
-  python3 social/render.py --calendar social/calendar/3-day.json --out social/out
+  python3 srjan/_work/social/render.py --calendar srjan/_work/social/calendar/3-day.json --out srjan/_work/social/out
       Downloads each painting from Wikipedia / Wikimedia Commons and renders the real slides.
 
 Nothing in this file posts to Instagram.

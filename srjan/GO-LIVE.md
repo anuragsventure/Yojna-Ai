@@ -16,10 +16,10 @@ Everything lives in one GitHub repository: `anuragsventure/Yojna-Ai`.
 | Admin page | `srjan/admin.html` |
 | Database set up for creator applications | `srjan/supabase/schema.sql` |
 | Settings (database keys, admin email) | `srjan/js/config.js` |
-| Image build (runs on GitHub) | `tools/build-images.mjs`, `.github/workflows/images.yml` |
-| Report of the last image build | `tools/image-report.json` |
+| Image build (runs on GitHub) | `srjan/_work/tools/build-images.mjs`, `.github/workflows/images.yml` |
+| Report of the last image build | `srjan/_work/tools/image-report.json` |
 | Publishing to the web | `.github/workflows/pages.yml` |
-| Guide for adding works | `tools/ADDING-WORKS.md` |
+| Guide for adding works | `srjan/_work/tools/ADDING-WORKS.md` |
 | The earlier AURUM gallery (not published) | branch `backup-aurum-v1` |
 | The first project page, Yojna AI (not published) | branch `claude/backup-yojna-ai-v1` |
 
@@ -76,11 +76,11 @@ The site is marked private for search engines while it is a preview. When you ar
 2. **Sign in address.** In the database settings, set the site address to your new domain so that the sign in link in the email opens the right page.
 3. **Contact details.** On `srjan/legal.html`, add the name of the Grievance Officer and a real email address in clause 6.5, and replace the Instagram contact with that email if you wish.
 4. **A lawyer.** Ask an Indian lawyer to read `srjan/legal.html` once. It was written with care, but only a lawyer can confirm it for your business.
-5. **Pictures.** Open `tools/image-report.json` and check that no work you care about was dropped.
+5. **Pictures.** Open `srjan/_work/tools/image-report.json` and check that no work you care about was dropped.
 
 ## 8. Everyday work
 
-- **New works** are added by the weekly task or by asking Claude. They are checked for Indian copyright and for a freely licensed picture, as described in `tools/ADDING-WORKS.md`.
+- **New works** are added by the weekly task or by asking Claude. They are checked for Indian copyright and for a freely licensed picture, as described in `srjan/_work/tools/ADDING-WORKS.md`.
 - **Creator applications** arrive in the admin page. Approve or decline there.
 - **Changes to words or design:** ask Claude. Claude changes the files and publishes them.
 
@@ -91,4 +91,4 @@ The site is marked private for search engines while it is a preview. When you ar
 | The domain shows a GitHub 404 page | Check that Source is GitHub Actions and that the **Deploy site** run in the Actions tab is green. |
 | GitHub says the DNS check failed | Check the records in step 4 for typing mistakes, then wait an hour and press **Check again**. |
 | The old version appears | Press Ctrl+F5, or open the site in a private window. |
-| A work is missing | Look for it in `tools/image-report.json`. A work without a freely licensed picture is hidden on purpose. |
+| A work is missing | Look for it in `srjan/_work/tools/image-report.json`. A work without a freely licensed picture is hidden on purpose. |

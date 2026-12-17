@@ -1,6 +1,6 @@
 # Srjan Instagram: 3-day pilot
 
-Nothing here is posted anywhere. Slides in social/samples use placeholder pictures so you can judge layout and frames. Real paintings are downloaded when the generator runs with internet access.
+Nothing here is posted anywhere. Slides in srjan/_work/social/samples use placeholder pictures so you can judge layout and frames. Real paintings are downloaded when the generator runs with internet access.
 
 Suggested posting time: 19:00 IST. All works are public domain.
 

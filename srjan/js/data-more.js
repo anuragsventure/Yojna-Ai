@@ -160,7 +160,7 @@ window.EXHIBITIONS.splice(4, 0,
 /* ================= Collection expansion, November 2026 =================
    New rooms, creators, works, connections and exhibitions. Every work is checked for Indian copyright
    (creator died before 1966, or an anonymous, traditional or historic work) and for a freely licensed
-   Commons image by tools/build-images.mjs. A work without such an image is hidden automatically. */
+   Commons image by srjan/_work/tools/build-images.mjs. A work without such an image is hidden automatically. */
 
 window.ROOMS.push(
   { id: "Bharat Courts", wing: "Art", name: "Courts of India", years: "16th century to 19th century",

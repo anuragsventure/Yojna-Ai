@@ -32,6 +32,7 @@ jobs:
         run: |
           mkdir _site
           cp -r srjan/. _site/
+          rm -rf _site/_work
           mkdir -p _site/srjan
           printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"><title>Srjan</title><a href="../">Srjan</a>' > _site/srjan/index.html
           touch _site/.nojekyll

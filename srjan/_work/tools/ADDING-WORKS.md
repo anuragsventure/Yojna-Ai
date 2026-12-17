@@ -36,8 +36,8 @@ A lead picture whose address contains `/wikipedia/commons/` is free. One contain
 ## Check, then publish
 
 1. Run the data checks and the browser checks (`node` scripts used in earlier sessions): no duplicate titles, every creator and room exists, every exhibition has at least four works, no hyphens or dashes in visible text, no errors in the browser.
-2. Commit to a branch, open a pull request into `main`, and merge it. The workflow **Build gallery images** then runs by itself, saves the pictures, writes `srjan/js/images.js` and `tools/image-report.json`, and the site is published.
-3. Read `tools/image-report.json` after the build. For any work that failed, fix the picture source (a better `w`, an exact `f`, or an entry in `tools/image-overrides.json`), or remove the work. For a picture that shows the wrong thing, add `{"skip": true, "reason": "..."}` for that work in `tools/image-overrides.json`, or give the right file with `{"f": "File name.jpg"}`.
+2. Commit to a branch, open a pull request into `main`, and merge it. The workflow **Build gallery images** then runs by itself, saves the pictures, writes `srjan/js/images.js` and `srjan/_work/tools/image-report.json`, and the site is published.
+3. Read `srjan/_work/tools/image-report.json` after the build. For any work that failed, fix the picture source (a better `w`, an exact `f`, or an entry in `srjan/_work/tools/image-overrides.json`), or remove the work. For a picture that shows the wrong thing, add `{"skip": true, "reason": "..."}` for that work in `srjan/_work/tools/image-overrides.json`, or give the right file with `{"f": "File name.jpg"}`.
 
 ## Honest limits
 

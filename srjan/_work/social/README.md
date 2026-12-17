@@ -8,10 +8,10 @@ Tools for the Srjan Instagram account (@srjan.co). Nothing here connects to Inst
 - `samples/` layout samples made with placeholder pictures
 
 Preview layout without internet:
-    python3 social/render.py --calendar social/calendar/3-day.json --out social/out --sample
+    python3 srjan/_work/social/render.py --calendar srjan/_work/social/calendar/3-day.json --out srjan/_work/social/out --sample
 
 Render with the real paintings (needs internet, pip install pillow numpy):
-    python3 social/render.py --calendar social/calendar/3-day.json --out social/out
+    python3 srjan/_work/social/render.py --calendar srjan/_work/social/calendar/3-day.json --out srjan/_work/social/out
 
 Rules built into the calendar: public-domain works only, living artists only with written consent, every post credits the image source.
-For the final look, put Cormorant Garamond and Jost font files in `social/fonts/`. Without them the renderer falls back to a plain serif.
+For the final look, put Cormorant Garamond and Jost font files in `srjan/_work/social/fonts/`. Without them the renderer falls back to a plain serif.
