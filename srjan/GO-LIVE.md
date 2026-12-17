@@ -20,7 +20,8 @@ Everything lives in one GitHub repository: `anuragsventure/Yojna-Ai`.
 | Report of the last image build | `tools/image-report.json` |
 | Publishing to the web | `.github/workflows/pages.yml` |
 | Guide for adding works | `tools/ADDING-WORKS.md` |
-| The earlier AURUM gallery (kept as it was) | folder `aurum/` and the branch `backup-aurum-v1` |
+| The earlier AURUM gallery (not published) | branch `backup-aurum-v1` |
+| The first project page, Yojna AI (not published) | branch `claude/backup-yojna-ai-v1` |
 
 The site is live now at `https://anuragsventure.github.io/Yojna-Ai/srjan/`.
 

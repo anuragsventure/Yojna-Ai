@@ -1,8 +1,8 @@
 name: Deploy site to GitHub Pages
 
 # Publishes the Srjan site at the root of the Pages site (so it can live at the root of your own domain).
-# The old AURUM copy stays at /aurum/, the very first page of this repository stays at /yojna-ai/,
-# and the old address /srjan/ forwards to the root.
+# The old address /srjan/ forwards to the root. The old AURUM gallery and the first project page are not published.
+# They are kept on the branches backup-aurum-v1 and claude/backup-yojna-ai-v1.
 # This only takes effect after Settings, Pages, Source is set to "GitHub Actions" (see srjan/GO-LIVE.md).
 # Until then the steps that need that setting are allowed to fail without turning the run red.
 
@@ -32,9 +32,7 @@ jobs:
         run: |
           mkdir _site
           cp -r srjan/. _site/
-          mkdir -p _site/aurum _site/yojna-ai _site/srjan
-          cp -r aurum/. _site/aurum/
-          cp index.html _site/yojna-ai/index.html
+          mkdir -p _site/srjan
           printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"><title>Srjan</title><a href="../">Srjan</a>' > _site/srjan/index.html
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
