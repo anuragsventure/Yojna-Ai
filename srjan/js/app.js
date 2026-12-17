@@ -14,7 +14,7 @@
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const safeUrl = u => { u = (u || '').trim(); if (!u) return ''; if (/^https?:\/\//i.test(u)) return u; if (/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(u)) return 'https://' + u; return ''; };
 
-  /* images.js (built by tools/build-images.mjs) lists every picture saved on this site. When it exists, a work without a picture is not shown. */
+  /* images.js (built by srjan/_work/tools/build-images.mjs) lists every picture saved on this site. When it exists, a work without a picture is not shown. */
   const MANI = window.IMGS && Object.keys(window.IMGS).length ? window.IMGS : null;
   const NOW = Date.now();
   /* works still in copyright in India (Copyright Act 1957, section 22) carry an "after" date and stay hidden until then */

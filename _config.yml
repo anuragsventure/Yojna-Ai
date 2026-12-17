@@ -1,0 +1,4 @@
+exclude:
+  - yojna-ai
+  - README.md
+  - srjan/_work

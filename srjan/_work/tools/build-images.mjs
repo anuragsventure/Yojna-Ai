@@ -3,7 +3,7 @@
    1. finds the picture on Wikimedia Commons (exact file, Wikipedia lead image, or a checked search),
    2. checks that the file is freely licensed (anything non free is skipped),
    3. downloads it once, makes three sizes and saves them in srjan/img/w,
-   4. writes srjan/js/images.js (the list the site reads) and tools/image-report.json (what happened to each one).
+   4. writes srjan/js/images.js (the list the site reads) and srjan/_work/tools/image-report.json (what happened to each one).
    Works with no usable image are left out of the manifest, so the site hides them. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,7 +23,7 @@ const ctx = vm.createContext({ window: win });
 for (const f of ['data.js', 'data-wings.js', 'data-more.js']) vm.runInContext(fs.readFileSync(path.join(SITE, 'js', f), 'utf8'), ctx);
 const { PAINTINGS, ARTISTS } = win;
 let overrides = {};
-try { overrides = JSON.parse(fs.readFileSync('tools/image-overrides.json', 'utf8')); } catch (e) { }
+try { overrides = JSON.parse(fs.readFileSync('srjan/_work/tools/image-overrides.json', 'utf8')); } catch (e) { }
 let prev = {};
 try { const t = fs.readFileSync(path.join(SITE, 'js', 'images.js'), 'utf8'); prev = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (e) { }
 
@@ -160,7 +160,7 @@ const withWorks = new Set(PAINTINGS.filter(p => !(p.after && Date.now() < Date.p
 Object.entries(ARTISTS).forEach(([k, a]) => { if (a.pw && withWorks.has(k)) jobs.push(['a:' + a.n, { w: a.pw, id: k }, true]); });
 
 const isDone = j => { const k = j[0], o = prev[k], ov = overrides[k] || {}; if (!o || ov.skip) return false; if (ov.f && ov.f !== o.file) return false; const sizes = j[2] ? [320] : [480, 960, 1600]; return sizes.every(s => fs.existsSync(path.join(OUT, path.basename(o.s) + '-' + s + '.jpg'))); };
-let failedBefore = new Set(); try { failedBefore = new Set(JSON.parse(fs.readFileSync('tools/image-report.json', 'utf8')).results.filter(x => x.status === 'failed').map(x => x.key)); } catch (e) { }
+let failedBefore = new Set(); try { failedBefore = new Set(JSON.parse(fs.readFileSync('srjan/_work/tools/image-report.json', 'utf8')).results.filter(x => x.status === 'failed').map(x => x.key)); } catch (e) { }
 const rank = j => isDone(j) ? 2 : failedBefore.has(j[0]) ? 1 : 0; /* new work first, earlier failures after it, finished work last */
 jobs.sort((a, b) => rank(a) - rank(b)); /* unfinished first, finished ones are only re-checked at the end */
 const DEADLINE = Date.now() + 32 * 60e3; /* stop starting new work after 32 minutes so the run can always save what it has */
@@ -172,11 +172,11 @@ function snapshot() {
   for (const k of Object.keys(prev)) if (wantedKeys.has(k) && !results.some(r => r.key === k && r.status !== 'ok')) manifest[k] = prev[k];
   results.filter(r => r.status === 'ok').forEach(r => { manifest[r.key] = r.entry; });
   const sorted = Object.fromEntries(Object.keys(manifest).sort().map(k => [k, manifest[k]]));
-  fs.writeFileSync(path.join(SITE, 'js', 'images.js'), '/* Written by tools/build-images.mjs. Do not edit by hand. */\nwindow.IMGS = ' + JSON.stringify(sorted, null, 1) + ';\n');
+  fs.writeFileSync(path.join(SITE, 'js', 'images.js'), '/* Written by srjan/_work/tools/build-images.mjs. Do not edit by hand. */\nwindow.IMGS = ' + JSON.stringify(sorted, null, 1) + ';\n');
   const total = { ok: 0, failed: 0, skipped: 0, pending: 0 }; results.forEach(r => total[r.status]++);
   total.pending += jobs.filter(j => !results.some(r => r.key === j[0])).length;
   const rs = [...results].sort((a, b) => a.key.localeCompare(b.key));
-  fs.writeFileSync('tools/image-report.json', JSON.stringify({ total, results: rs.map(({ entry, ...r }) => ({ ...r, by: entry && entry.by, lic: entry && entry.lic })) }, null, 1));
+  fs.writeFileSync('srjan/_work/tools/image-report.json', JSON.stringify({ total, results: rs.map(({ entry, ...r }) => ({ ...r, by: entry && entry.by, lic: entry && entry.lic })) }, null, 1));
   return { manifest: sorted, total };
 }
 const WATCHDOG = setTimeout(() => { console.log('Time is up, saving what is finished'); snapshot(); process.exit(0); }, 38 * 60e3);
