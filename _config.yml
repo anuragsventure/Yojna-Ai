@@ -1,4 +1,3 @@
+# Keeps the Yojna AI page off GitHub Pages until it is ready (see README.md).
 exclude:
-  - yojna-ai
-  - README.md
-  - srjan/_work
+  - index.html
